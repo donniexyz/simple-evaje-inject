@@ -1,6 +1,7 @@
 module com.sca.avaje.demo {
 
     requires io.avaje.inject;
+    requires org.slf4j;
     requires static lombok;
 
     // Allows avaje-inject to find our components

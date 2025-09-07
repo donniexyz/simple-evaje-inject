@@ -4,8 +4,10 @@ import jakarta.inject.Inject;
 import jakarta.inject.Provider;
 import jakarta.inject.Singleton;
 import lombok.Getter;
+import lombok.extern.slf4j.Slf4j;
 
 @Singleton
+@Slf4j
 public class MyClient {
 
     @Getter
@@ -14,12 +16,12 @@ public class MyClient {
     @Inject
     public MyClient(Provider<HeavyService> heavyServiceProvider) {
         this.heavyServiceProvider = heavyServiceProvider;
-        System.out.println("MyClient has been constructed, but HeavyService has not.");
+        log.info("MyClient has been constructed, but HeavyService has not.");
     }
 
     public void doWork() {
-        System.out.println("Getting HeavyService...");
+        log.info("Getting HeavyService...");
         HeavyService service = heavyServiceProvider.get();
-        System.out.println("Status: " + service.getStatus());
+        log.info("Status: " + service.getStatus());
     }
 }
