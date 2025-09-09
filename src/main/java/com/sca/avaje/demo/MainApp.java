@@ -1,7 +1,11 @@
 package com.sca.avaje.demo;
 
 import io.avaje.inject.BeanScope;
+import io.avaje.jex.Jex;
+import io.avaje.jex.Routing;
 import lombok.extern.slf4j.Slf4j;
+
+import java.util.List;
 
 @Slf4j
 public class MainApp {
@@ -20,6 +24,10 @@ public class MainApp {
 
             log.info("Calling doWork() on client...");
             client.doWork();
+
+            List<Routing.HttpService> services = beanScope.list(Routing.HttpService.class);
+            Jex.create().routing(services).start();
+
         }
     }
 }
