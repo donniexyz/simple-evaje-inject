@@ -21,6 +21,7 @@
         <avaje-jsonb.version>3.7</avaje-jsonb.version>
         <robaho.version>1.0.27</robaho.version>
 
+        <graalvm.version>24.0.2</graalvm.version>
     </properties>
 
     <dependencies>
@@ -59,6 +60,12 @@
             <version>${avaje-http.version}</version>
             <scope>provided</scope>
             <optional>true</optional>
+        </dependency>
+
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>42.7.7</version>
         </dependency>
 
         <dependency>
@@ -137,5 +144,40 @@
     </plugins>
     </build>
 
+
+    <profiles>
+        <profile>
+            <id>native</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.graalvm.buildtools</groupId>
+                        <artifactId>native-maven-plugin</artifactId>
+                        <version>0.10.2</version>
+                        <extensions>true</extensions>
+                        <executions>
+                            <execution>
+                                <id>build-native</id>
+                                <goals>
+                                    <goal>compile-no-fork</goal>
+                                </goals>
+                                <phase>package</phase>
+                            </execution>
+                        </executions>
+                        <configuration>
+                            <mainClass>com.sca.avaje.demo.MainApp</mainClass>
+                            <buildArgs>
+                                <buildArg>--no-fallback</buildArg>
+                                <buildArg>--enable-url-protocols=http,https</buildArg>
+                                <buildArg>-H:+UnlockExperimentalVMOptions</buildArg>
+                                <buildArg>-H:Log=registerResource:3</buildArg>
+                                <buildArg>-H:IncludeResources=".*.sql|.*.html|.*.css|.*.js|.*.ico|.*.png"</buildArg>
+                            </buildArgs>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 
 </project>
