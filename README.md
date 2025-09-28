@@ -24,3 +24,20 @@ mvn clean install
 ## Running
 
 To run the application, execute the `main` method in the `com.sca.avaje.demo.MainApp` class. The application will start, retrieve a `MyService` instance from the `BeanScope`, and call its methods.
+
+## Native compilation
+
+1. Generate profile:
+    `mvn -Pnative -Dnative.instrument=true package && ./target/simple-evaje-inject.exe`
+    Run your app with a representative workload.
+    This creates default.iprof.
+
+2. Build with PGO:
+   `mvn -Pnative,pgo package`
+
+3. Run with max heap size
+   `simple-evaje-inject.exe -XX:MaximumHeapSize=256m`
+
+`
+
+
