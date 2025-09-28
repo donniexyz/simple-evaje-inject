@@ -1,0 +1,13 @@
+database:
+  dbName: "main"
+  platform: "postgres"
+  dataSourceClassName: "org.postgresql.ds.PGSimpleDataSource"
+  jdbcUrl: "jdbc:postgresql://localhost:5432/avaje1"
+  username: "postgres"
+  password: "postgres"
+  pool:
+    minSize: 2
+    maxSize: 10
+    acquisitionTimeout: 60
+    leakDetectionThreshold: 30000
+    connectionTimeout: 15000
